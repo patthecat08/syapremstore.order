@@ -59,6 +59,23 @@ function handleSecretLogoClick() {
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 }
+        function updateStoreStatus() {
+  const now = new Date(new Date().toLocaleString("en-US", {timeZone: "Asia/Jakarta"}));
+  const hour = now.getHours() + now.getMinutes() / 60;
+  const isOpen = hour >= 9 && hour < 22;
+  const dot = document.getElementById('storeStatusDot');
+  const text = document.getElementById('storeStatusText');
+  if (!dot || !text) return;
+  if (isOpen) {
+    text.textContent = 'Online';
+    dot.style.background = '#B9C9B2';
+  } else {
+    text.textContent = 'Offline';
+    dot.style.background = '#EF4444';
+  }
+}
+updateStoreStatus();
+setInterval(updateStoreStatus, 60000);
     </script>
     <style>
         /* Kustomisasi Scrollbar */
