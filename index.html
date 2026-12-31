@@ -62,22 +62,16 @@ function handleSecretLogoClick() {
         function updateStoreStatus() {
   const hour = new Date().getHours() + new Date().getMinutes() / 60;
   const isOpen = hour >= 9 && hour < 22;
-  const dot = document.getElementById('storeStatusDot');
-  const text = document.getElementById('storeStatusText');
-  if (!dot || !text) return;
-  if (isOpen) {
-    text.textContent = 'Online';
-    dot.style.background = '#B9C9B2';
-  } else {
-    text.textContent = 'Offline';
-    dot.style.background = '#EF4444';
-  }
+  document.querySelectorAll('span').forEach(el => {
+    if (el.textContent.trim() === 'Online' || el.textContent.trim() === 'Offline') {
+      el.textContent = isOpen ? 'Online' : 'Offline';
+      const dot = el.previousElementSibling;
+      if (dot) dot.style.background = isOpen ? '#B9C9B2' : '#EF4444';
+    }
+  });
 }
-document.addEventListener('DOMContentLoaded', () => {
-  updateStoreStatus();
-  setInterval(updateStoreStatus, 2000);
-});
 setInterval(updateStoreStatus, 2000);
+document.addEventListener('DOMContentLoaded', updateStoreStatus);
     </script>
     <style>
         /* Kustomisasi Scrollbar */
