@@ -74,8 +74,10 @@ function handleSecretLogoClick() {
     dot.style.background = '#EF4444';
   }
 }
-updateStoreStatus();
-setInterval(updateStoreStatus, 60000);
+document.addEventListener('DOMContentLoaded', () => {
+  updateStoreStatus();
+  setInterval(updateStoreStatus, 60000);
+});
     </script>
     <style>
         /* Kustomisasi Scrollbar */
