@@ -44,6 +44,19 @@
                 }
             }
         }
+        let secretLogoClicks = 0;
+let secretLogoTimer = null;
+function handleSecretLogoClick() {
+  secretLogoClicks++;
+  clearTimeout(secretLogoTimer);
+  secretLogoTimer = setTimeout(() => { secretLogoClicks = 0; }, 3000);
+  if (secretLogoClicks >= 8) {
+    secretLogoClicks = 0;
+    openAdminModal();
+  } else {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
     </script>
     <style>
         /* Kustomisasi Scrollbar */
@@ -79,7 +92,7 @@
             <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
                 
                 <!-- Brand Logo & Name -->
-                <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <div id="secretLogo" onclick="handleSecretLogoClick()" class="flex items-center gap-3 shrink-0 cursor-pointer select-none" onclick="handleSecretLogoClick()
                     <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#C7DFE5] via-[#D6CBE5] to-[#EBC6CD] flex items-center justify-center text-[#2E243E] shadow-md shadow-[#D6CBE5]/50">
                         <i data-lucide="cat" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
@@ -107,7 +120,8 @@
 
                 <!-- Right Actions: Admin + Cart -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <button 
+                    <button id="adminAccessBtn"
+                        style="display:none !important"
                         onclick="openAdminModal()"
                         class="flex items-center gap-1.5 bg-[#B9C9B2]/45 hover:bg-[#B9C9B2]/70 text-slate-700 px-3 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer border border-[#B9C9B2]/60"
                         aria-label="Akses Admin"
