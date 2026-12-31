@@ -60,8 +60,7 @@ function handleSecretLogoClick() {
   }
 }
         function updateStoreStatus() {
-  const now = new Date(new Date().toLocaleString("en-US", {timeZone: "Asia/Jakarta"}));
-  const hour = now.getHours() + now.getMinutes() / 60;
+  const hour = new Date().getHours() + new Date().getMinutes() / 60;
   const isOpen = hour >= 9 && hour < 22;
   const dot = document.getElementById('storeStatusDot');
   const text = document.getElementById('storeStatusText');
