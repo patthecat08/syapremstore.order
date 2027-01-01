@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sya Premium Store - Aplikasi Premium Murah, Aman & Bergaransi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Quicksand', 'sans-serif']
+                    },
+                    colors: {
+                        pastel: {
+                            sky: '#C7DFE5',
+                            sage: '#FFD1E8',
+                            butter: '#F3E7B5',
+                            pink: '#EBC6CD',
+                            lilac: '#D6CBE5',
+                        },
+                        brand: {
+                            50: '#F6F4F9',
+                            100: '#ECE7F3',
+                            200: '#D6CBE5', // Muted Lilac
+                            300: '#C3B3D9',
+                            400: '#A995C6',
+                            500: '#8E78B0',
+                            600: '#725D94',
+                            700: '#594775',
+                            800: '#423458',
+                            900: '#2E243E',
+                            950: '#1D1728',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script>
+let secretLogoClicks = 0;
+let secretLogoTimer = null;
+function handleSecretLogoClick() {
+  secretLogoClicks++;
+  clearTimeout(secretLogoTimer);
+  secretLogoTimer = setTimeout(() => { secretLogoClicks = 0; }, 3000);
+  if (secretLogoClicks >= 8) {
+    secretLogoClicks = 0;
+    openAdminModal();
+  } else {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+}
+        function updateStoreStatus() {
+  const hour = new Date().getHours() + new Date().getMinutes() / 60;
+  const isOpen = hour >= 9 && hour < 22;
+  document.querySelectorAll('span').forEach(el => {
+    if (el.textContent.trim() === 'Online' || el.textContent.trim() === 'Offline') {
+      el.textContent = isOpen ? 'Online' : 'Offline';
+      const dot = el.previousElementSibling;
+      if (dot) dot.style.background = isOpen ? '#B9C9B2' : '#EF4444';
+    }
+  });
+}
+setInterval(updateStoreStatus, 2000);
+document.addEventListener('DOMContentLoaded', updateStoreStatus);
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F4F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6CBE5;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #725D94;
+        }
+        /* Sembunyikan scrollbar di kategori mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        #productGrid > div{
+  border: 12px solid #FF6FB5 !important;
+  box-shadow: 30px 30px 0px #FF9EC7 !important;
+  border-radius: 20px !important;
+  transition: all 0.25s ease !important;
+}
+#productGrid > div:hover{
+  transform: translateY(-6px) rotate(-1deg) !important;
+  box-shadow: 42px 48px 0px #FF6FB5 !important;
+}
+#productGrid > div:active{
+  transform: translateY(2px) scale(0.98) !important;
+  box-shadow: 12px 12px 0px #FF9EC7 !important;
+}
+#productGrid button, #productGrid [onclick]{
+  transition: all 0.15s ease !important;
+}
+#productGrid button:active, #productGrid [onclick]:active{
+  transform: scale(0.75) rotate(-2deg) !important;
+  box-shadow: 5px 5x 5px #FF6FB5 !important;
+}
+#productGrid button:hover, #productGrid [onclick]:hover{
+  transform: translateY(-2px) scale(1.05) !important;
+}
+header h1, header h1 span{
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px !important;
+  color: #7B6AA5 !important;
+  background: none !important;
+  -webkit-text-fill-color: #7B6AA5 !important;
+  animation: none !important;
+}
+@media (min-width: 768px){
+  header h1, header h1 span{
+    font-size: 1.6rem !important;
+  }
+}
+    </style>
+</head>
+<body class="bg-[#FFF0F7] text-slate-800 antialiased selection:bg-[#D6CBE5] selection:text-[#2E243E] min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#D6CBE5]/50 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- Brand Logo & Name -->
+                <div id="secretLogo" onclick="handleSecretLogoClick()" class="flex items-center gap-3 shrink-0 cursor-pointer select-none" style="display:flex !important; width:max-content !important; flex:none !important;">
+                    <img src="logo.png" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shrink-0">
+                    <div>
+                        <h1 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight tracking-tight">
+                            Sya <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#594775] to-[#9E6B78]">Premium Store</span>
+                        </h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-[#B9C9B2] inline-block animate-pulse"></span>
+                            <span id="storeStatusText">Online</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input 
+                        type="text" 
+                        id="searchInputDesktop"
+                        placeholder="Cari Netflix, Spotify, Canva, ChatGPT..." 
+                        class="w-full pl-10 pr-4 py-2.5 bg-[#C7DFE5]/25 hover:bg-[#C7DFE5]/35 focus:bg-white border border-transparent focus:border-[#D6CBE5] rounded-xl text-sm transition-all outline-none focus:ring-4 focus:ring-[#D6CBE5]/30"
+                    >
+                </div>
+
+                <!-- Right Actions: Admin + Cart -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="adminAccessBtn"
+                        style="display:none !important"
+                        onclick="openAdminModal()"
+                        class="flex items-center gap-1.5 bg-[#B9C9B2]/45 hover:bg-[#B9C9B2]/70 text-slate-700 px-3 py-2.5 rounded-xl font-semibold text-sm transition-all cursor-pointer border border-[#B9C9B2]/60"
+                        aria-label="Akses Admin"
+                        title="Akses Admin"
+                    >
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Admin</span>
+                    </button>
+
+                    <!-- Cart Button -->
+                    <button 
+                        onclick="toggleCartDrawer(true)"
+                        class="relative flex items-center gap-2.5 bg-gradient-to-r from-[#D6CBE5] to-[#EBC6CD] hover:from-[#C7B8DB] hover:to-[#E2B5BE] active:scale-95 text-[#2E243E] px-4 py-2.5 rounded-xl font-bold text-sm shadow-md shadow-[#D6CBE5]/40 transition-all cursor-pointer"
+                        aria-label="Buka Keranjang Belanja"
+                    >
+                        <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cartBadge" class="absolute -top-2 -right-2 bg-[#725D94] text-white text-xs font-bold min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center border-2 border-white shadow-sm transition-transform scale-0">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search Bar (Mobile) -->
+            <div class="pb-3 md:hidden relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-[38%] -translate-y-1/2"></i>
+                <input 
+                    type="text" 
+                    id="searchInputMobile"
+                    placeholder="Cari aplikasi premium..." 
+                    class="w-full pl-10 pr-4 py-2.5 bg-[#C7DFE5]/25 focus:bg-white border border-[#C7DFE5]/60 focus:border-[#D6CBE5] rounded-xl text-sm transition-all outline-none focus:ring-4 focus:ring-[#D6CBE5]/30"
+                >
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center gap-2 pb-3 overflow-x-auto no-scrollbar" id="categoryFilters">
+                <!-- Buttons rendered by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <div class="px-4 mt-3">
+  <img src="hero.png" class="w-full h-auto block rounded-3xl">
+    </div>
+<section class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+        <div class="relative overflow-hidden rounded-3xl bg-[#C7DCFF] p-3">
+            <!-- Dekorasi Glow -->
+            <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-[#D6CBE5]/60 blur-3xl pointer-events-none"></div>
+            <div class="absolute left-1/3 -bottom-20 w-72 h-72 rounded-full bg-[#B9C9B2]/50 blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+                <div class="max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/65 border border-white/80 backdrop-blur-sm text-[#423458] text-xs font-semibold mb-3">
+                        <i data-lucide="cookie" class="w-3.5 h-3.5 text-[#4E6B47]"></i> Welcome!
+                    </span>
+                </div>
+
+                <!-- Highlight Keunggulan -->
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                    <div class="bg-white/60 backdrop-blur-sm border border-white/80 rounded-2xl p-3 sm:p-4 text-center shadow-xs">
+                        <i data-lucide="zap" class="w-5 h-5 text-[#8A752B] mx-auto mb-1.5"></i>
+                        <div class="text-xs font-bold text-slate-900">Proses Cepat</div>
+                        <div class="text-[10px] text-slate-600 mt-0.5">1-10 Menit</div>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-sm border border-white/80 rounded-2xl p-3 sm:p-4 text-center shadow-xs">
+                        <i data-lucide="badge-check" class="w-5 h-5 text-[#4E6B47] mx-auto mb-1.5"></i>
+                        <div class="text-xs font-bold text-slate-900">Full Garansi</div>
+                        <div class="text-[10px] text-slate-600 mt-0.5">Aman & Bergaransi</div>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-sm border border-white/80 rounded-2xl p-3 sm:p-4 text-center shadow-xs">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-[#594775] mx-auto mb-1.5"></i>
+                        <div class="text-xs font-bold text-slate-900">Order Mudah</div>
+                        <div class="text-[10px] text-slate-600 mt-0.5">Via WA Bisnis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="px-4 mt-4">
+  <div class="relative overflow-hidden rounded-3xl bg-[#C7DCFF] p-4">
+  <div class="text-center">
+    <h2 class="text-xl font-bold flex items-center justify-center gap-2"><i data-lucide="shopping-cart-plus" class="w-5 h-5"></i> How To Order?</h2>
+  </div>
+
+  <div class="bg-white/80 rounded-2xl p-4 mt-3 flex flex-col gap-2 text-center">
+    <p class="text-sm text-gray-600 flex items-center justify-center gap-2"><i data-lucide="star-check" class="w-4 h-4 text-yellow-500"></i> Pilih aplikasi dan durasi di katalog</p>
+    <p class="text-sm text-gray-600 flex items-center justify-center gap-2"><i data-lucide="star-check" class="w-4 h-4 text-yellow-500"></i> Masukkan ke keranjang</p>
+    <p class="text-sm text-gray-600 flex items-center justify-center gap-2"><i data-lucide="star-check" class="w-4 h-4 text-yellow-500"></i> Checkout instan ke WhatsApp</p>
+  </div>
+  </section>
+    <!-- ==================== PRODUCT CATALOG ==================== -->
+    <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 flex-1">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+                <h3 id="sectionTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Katalog Aplikasi Premium</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Klik pilihan durasi pada kartu untuk melihat harga otomatis.</p>
+            </div>
+            <span id="productCount" class="self-start sm:self-auto text-xs font-bold text-[#423458] bg-[#D6CBE5]/50 px-3.5 py-1.5 rounded-full border border-[#D6CBE5]">0 aplikasi</span>
+        </div>
+
+        <!-- Grid Container -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <!-- Product cards rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-16 px-4 text-center bg-white rounded-3xl border border-dashed border-[#D6CBE5]">
+            <div class="w-16 h-16 rounded-2xl bg-[#D6CBE5]/40 text-[#594775] flex items-center justify-center mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-lg font-bold text-slate-800 mb-1">Aplikasi tidak ditemukan</h4>
+            <p class="text-sm text-slate-500 max-w-sm mb-5">Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua".</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-[#D6CBE5] hover:bg-[#C3B3D9] text-[#2E243E] text-sm font-bold rounded-xl transition-colors cursor-pointer">
+                Tampilkan Semua Aplikasi
+            </button>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t mt-2 py-3">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-1 text-center">
+            <div class="flex items-center justify-center gap-2">
+  <img src="logo.png" class="w-8 h-8 rounded-full object-cover shrink-0">
+  <span class="font-bold text-[#7B6AA5]">Sya Premium Store</span>
+</div>
+<p class="px-4 mt-1 text-center leading-tight break-words text-xs text-gray-500">
+  Aplikasi Premium Murah, Aman & Bergaransi • Pembayaran via QRIS, E-Wallet & Transfer Bank.
+</p>
+        </div>
+    </footer>
+
+    <!-- ==================== CART DRAWER OVERLAY ==================== -->
+    <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- ==================== CART DRAWER PANEL ==================== -->
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-[#D6CBE5]/50 flex items-center justify-between bg-[#F6F4F9]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#D6CBE5]/60 text-[#423458] flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 leading-tight">Keranjang Belanja</h2>
+                    <p id="cartItemCountLabel" class="text-xs text-slate-500">0 item dipilih</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-[#D6CBE5]/40 rounded-xl transition-colors cursor-pointer" aria-label="Tutup Keranjang">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Drawer Body (Cart Items) -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Rendered by JS -->
+        </div>
+
+        <!-- Drawer Footer (Summary & Direct Checkout Button) -->
+        <div id="cartFooter" class="p-5 border-t border-[#D6CBE5]/50 bg-white shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.06)] hidden">
+            <div class="space-y-1.5 mb-4">
+                <div class="flex justify-between text-sm text-slate-500">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-semibold text-slate-800">Rp 0</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-dashed border-[#D6CBE5]">
+                    <span>Total Pembayaran</span>
+                    <span id="cartTotal" class="text-[#594775]">Rp 0</span>
+                </div>
+            </div>
+            <button 
+                onclick="openCheckoutModal()"
+                class="w-full py-3.5 px-4 bg-gradient-to-r from-[#D6CBE5] to-[#EBC6CD] hover:from-[#C3B3D9] hover:to-[#E2B5BE] active:scale-[0.99] text-[#2E243E] font-bold rounded-xl shadow-lg shadow-[#D6CBE5]/40 flex items-center justify-center gap-2 transition-all cursor-pointer"
+            >
+                <span>Checkout & Bayar via WA</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeCheckoutModal()"></div>
+        
+        <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-[#D6CBE5]/50 flex items-center justify-between bg-[#F6F4F9]">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">Checkout Pesanan</h2>
+                    <p class="text-xs text-slate-500">Lengkapi data agar pesanan langsung diproses via WhatsApp</p>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-[#D6CBE5]/40 rounded-xl transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form Body -->
+            <form id="checkoutForm" onsubmit="handleOrderSubmit(event)" class="overflow-y-auto p-6 space-y-4 flex-1">
+                <!-- Nama Pembeli -->
+                <div>
+                    <label for="customerName" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Pembeli <span class="text-rose-500">*</span></label>
+                    <input type="text" id="customerName" required placeholder="Contoh: Raka Pratama" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#D6CBE5] rounded-xl text-sm outline-none focus:ring-4 focus:ring-[#D6CBE5]/30 transition-all">
+                </div>
+
+                <!-- Nomor WhatsApp / Email Akun -->
+                <div>
+                    <label for="customerContact" class="block text-sm font-semibold text-slate-700 mb-1.5">Nomor WhatsApp / Email Akun <span class="text-rose-500">*</span></label>
+                    <input type="text" id="customerContact" required placeholder="Contoh: 0812xxxx atau email@gmail.com" class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#D6CBE5] rounded-xl text-sm outline-none focus:ring-4 focus:ring-[#D6CBE5]/30 transition-all">
+                    <p class="text-[11px] text-slate-400 mt-1">Digunakan untuk pengiriman data akun / invite email.</p>
+                </div>
+
+                <!-- Metode Pembayaran -->
+                <div>
+                    <label for="paymentMethod" class="block text-sm font-semibold text-slate-700 mb-1.5">Metode Pembayaran <span class="text-rose-500">*</span></label>
+                    <select id="paymentMethod" required class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#D6CBE5] rounded-xl text-sm font-medium text-slate-800 outline-none focus:ring-4 focus:ring-[#D6CBE5]/30 transition-all cursor-pointer">
+                        <option value="QRIS">QRIS</option>
+                        <option value="GoPay">GoPay</option>
+                        <option value="Shopee Pay">Shopee Pay</option>
+                        <option value="Transfer Bank BCA">Transfer Bank BCA</option>
+                        <option value="Transfer Bank BNI">Transfer Bank BNI</option>
+                        <option value="SeaBank">SeaBank</option>
+                    </select>
+                </div>
+
+                <!-- Catatan Tambahan -->
+                <div>
+                    <label for="orderNotes" class="block text-sm font-semibold text-slate-700 mb-1.5">Catatan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                    <textarea id="orderNotes" rows="2" placeholder="Contoh: Request email sendiri untuk Canva Pro / proses secepatnya ya..." class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#D6CBE5] rounded-xl text-sm outline-none focus:ring-4 focus:ring-[#D6CBE5]/30 transition-all resize-none"></textarea>
+                </div>
+
+                <!-- Ringkasan Pesanan Singkat -->
+                <div class="bg-[#F3E7B5]/40 p-4 rounded-2xl border border-[#F3E7B5] space-y-2">
+                    <div class="flex items-center justify-between text-xs text-slate-600">
+                        <span>Total Item</span>
+                        <span id="checkoutItemCount" class="font-bold text-slate-800">0 item</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-[#E6D696]">
+                        <span class="text-sm font-bold text-slate-800">Total Tagihan</span>
+                        <span id="checkoutTotalAmount" class="text-lg font-black text-[#423458]">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Submit Button (Direct to WhatsApp Business) -->
+                <button type="submit" class="w-full py-3.5 px-4 bg-[#B9C9B2] hover:bg-[#A6B99E] active:scale-[0.99] text-[#1F2D1B] font-bold rounded-xl shadow-lg shadow-[#B9C9B2]/40 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Pesan via WhatsApp Business</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN MODAL (PASSWORD PROTECTED) ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs" onclick="closeAdminModal()"></div>
+        
+        <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+            <!-- Admin Modal Header -->
+            <div class="px-6 py-4 border-b border-[#D6CBE5]/50 flex items-center justify-between bg-[#F6F4F9]">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-[#D6CBE5]/60 text-[#423458] flex items-center justify-center">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Panel Admin — Sya Premium Store</h2>
+                        <p class="text-xs text-slate-500">Kelola katalog aplikasi, durasi, harga & pengaturan toko</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 text-slate-400 hover:text-slate-700 hover:bg-[#D6CBE5]/40 rounded-xl transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Login View -->
+            <div id="adminLoginView" class="p-8 sm:p-10 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#D6CBE5]/45 text-[#594775] flex items-center justify-center">
+                    <i data-lucide="lock" class="w-7 h-7"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Masuk sebagai Admin</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Masukkan password untuk menambah atau mengedit katalog & harga.</p>
+                </div>
+                <form onsubmit="handleAdminLogin(event)" class="max-w-xs mx-auto space-y-3">
+                    <input 
+                        type="password" 
+                        id="adminPasswordInput" 
+                        placeholder="Password Admin"
+                        class="w-full px-4 py-2.5 bg-slate-50 focus:bg-white border border-slate-200 focus:border-[#D6CBE5] rounded-xl text-sm text-center outline-none focus:ring-4 focus:ring-[#D6CBE5]/30"
+                        required
+                    >
+                    <p id="adminLoginError" class="hidden text-xs font-semibold text-rose-600">Password salah, silakan coba lagi.</p>
+                    <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-[#D6CBE5] to-[#EBC6CD] hover:from-[#C3B3D9] hover:to-[#E2B5BE] text-[#2E243E] font-bold text-sm rounded-xl shadow-md shadow-[#D6CBE5]/35 cursor-pointer">
+                        Masuk Panel Admin
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="adminDashboardView" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2 border-b border-[#D6CBE5]/50 pb-3">
+                    <button onclick="switchAdminTab('list')" id="adminTab-list" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#D6CBE5] text-[#2E243E] cursor-pointer">Daftar Katalog</button>
+                    <button onclick="switchAdminTab('form')" id="adminTab-form" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">+ Tambah / Edit Aplikasi</button>
+                    <button onclick="switchAdminTab('settings')" id="adminTab-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">Pengaturan & Export</button>
+                </div>
+
+                <!-- Tab: Product List -->
+                <div id="adminPanel-list" class="space-y-3">
+                    <div id="adminProductList" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Tab: Add / Edit Form -->
+                <div id="adminPanel-form" class="hidden space-y-4">
+                    <input type="hidden" id="adminEditId" value="">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Aplikasi <span class="text-rose-500">*</span></label>
+                            <input type="text" id="adminName" placeholder="Contoh: Netflix (Sharing 1P1U)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori <span class="text-rose-500">*</span></label>
+                            <input type="text" id="adminCategory" list="categorySuggestions" placeholder="Streaming / Musik / Desain & Editing" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                            <datalist id="categorySuggestions">
+                                <option value="Streaming"></option>
+                                <option value="Musik"></option>
+                                <option value="Desain & Editing"></option>
+                                <option value="AI & Produktivitas"></option>
+                            </datalist>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Ikon (1-2 huruf/simbol)</label>
+                            <input type="text" id="adminIconText" placeholder="Contoh: N, ♫, C, AI" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Badge Promo (Opsional)</label>
+                            <input type="text" id="adminBadge" placeholder="Terlaris / VIP / Hemat" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Label Garansi</label>
+                            <input type="text" id="adminWarranty" value="Garansi Full" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Warna Ikon (Pastel Palette)</label>
+                            <select id="adminIconBg" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                                <option value="from-[#EBC6CD] to-[#D6CBE5]">Petal Pink - Muted Lilac</option>
+                                <option value="from-[#B9C9B2] to-[#C7DFE5]">Soft Sage - Pale Sky Blue</option>
+                                <option value="from-[#C7DFE5] to-[#D6CBE5]">Pale Sky Blue - Muted Lilac</option>
+                                <option value="from-[#F3E7B5] to-[#EBC6CD]">Warm Butter - Petal Pink</option>
+                                <option value="from-[#D6CBE5] to-[#B9C9B2]">Muted Lilac - Soft Sage</option>
+                                <option value="from-[#F3E7B5] to-[#B9C9B2]">Warm Butter - Soft Sage</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+                        <textarea id="adminDesc" rows="2" placeholder="Jelaskan fitur singkat aplikasi..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5] resize-none"></textarea>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="block text-xs font-bold text-slate-700">Pilihan Durasi & Harga (Rp)</label>
+                            <button type="button" onclick="addAdminOptionRow()" class="text-xs font-bold text-[#594775] hover:underline cursor-pointer">+ Tambah Durasi</button>
+                        </div>
+                        <div id="adminOptionsContainer" class="space-y-2"></div>
+                    </div>
+
+                    <div class="flex gap-2 pt-2">
+                        <button type="button" onclick="saveAdminProduct()" class="px-5 py-2.5 bg-[#D6CBE5] hover:bg-[#C3B3D9] text-[#2E243E] text-sm font-bold rounded-xl cursor-pointer">Simpan Aplikasi</button>
+                        <button type="button" onclick="resetAdminForm()" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl cursor-pointer">Batal</button>
+                    </div>
+                </div>
+
+                <!-- Tab: Settings & Export -->
+                <div id="adminPanel-settings" class="hidden space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Business (tanpa +)</label>
+                            <input type="text" id="adminWaNumber" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Password Admin Baru</label>
+                            <input type="text" id="adminNewPass" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:border-[#D6CBE5]">
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="saveAdminSettings()" class="px-4 py-2 bg-[#D6CBE5] hover:bg-[#C3B3D9] text-[#2E243E] text-xs font-bold rounded-xl cursor-pointer">Simpan Pengaturan</button>
+                        <button type="button" onclick="resetToDefaultCatalog()" class="px-4 py-2 bg-[#EBC6CD]/40 hover:bg-[#EBC6CD]/70 text-[#7A3F4B] border border-[#EBC6CD] text-xs font-bold rounded-xl cursor-pointer">Reset Katalog ke Bawaan</button>
+                    </div>
+
+                    <div class="pt-4 border-t border-[#D6CBE5]/50 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-800">Salin Kode Produk (Untuk Update Permanen di Hosting)</h4>
+                                <p class="text-[11px] text-slate-500">Tempelkan kode ini ke bagian <code>const DEFAULT_PRODUCTS = ...</code> di file HTML agar semua pembeli melihat perubahan yang sama.</p>
+                            </div>
+                            <button type="button" onclick="copyAdminExport()" class="px-3.5 py-1.5 bg-[#B9C9B2] hover:bg-[#A6B99E] text-[#1F2D1B] text-xs font-bold rounded-lg shrink-0 cursor-pointer">Salin Kode</button>
+                        </div>
+                        <textarea id="adminExportBox" readonly rows="6" class="w-full p-3 bg-slate-900 text-[#B9C9B2] font-mono text-[11px] rounded-xl outline-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-[#2E243E] text-white px-4 py-2.5 rounded-full text-sm font-medium shadow-xl flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="check-circle" class="w-4 h-4 text-[#B9C9B2]"></i>
+        <span id="toastMessage">Ditambahkan ke keranjang</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ============================================================
+        // 1. KONFIGURASI TOKO (Ubah nomor WA, nama toko & password admin di sini)
+        // ============================================================
+        const DEFAULT_STORE_CONFIG = {
+            name: "Sya Premium Store",
+            tagline: "Aplikasi Premium Murah, Aman & Bergaransi",
+            waNumber: "6285890186213", // Format internasional tanpa '+' atau '0' di depan
+            status: "Online", 
+            adminPassword: "syaadmin123" // Password default panel admin
+        };
+
+        // ============================================================
+        // 2. KATALOG PRODUK DEFAULT (Ubah harga, durasi, & varian di sini)
+        // ============================================================
+        const DEFAULT_PRODUCTS = [
+    {
+        "id": "netflix",
+        "name": "Netflix",
+        "category": "Streaming",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "N",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Kualitas 4K Ultra HD,Support All Device",
+        "options": [
+            {
+                "label": "1 Hari (1U)",
+                "price": 6000
+            },
+            {
+                "label": "3 Hari (1U)",
+                "price": 13000
+            },
+            {
+                "label": "7 Hari (1U)",
+                "price": 17000
+            },
+            {
+                "label": "1 Bulan (2U)",
+                "price": 25000
+            },
+            {
+                "label": "1 Bulan (1U)",
+                "price": 40000
+            },
+            {
+                "label": "1 Bulan (Semi Private Login 2 device)",
+                "price": 47000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 170000
+            }
+        ]
+    },
+    {
+        "id": "disney-4ge6",
+        "name": "Disney+ Hotstar",
+        "category": "Streaming",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "D+",
+        "iconBg": "from-[#C7DFE5] to-[#D6CBE5]",
+        "desc": "Plan Premium (batas limit 6 user)\nPlan Basic (batas limit 1 user)",
+        "options": [
+            {
+                "label": "1 Hari (Prem)",
+                "price": 5000
+            },
+            {
+                "label": "3 Hari (Prem)",
+                "price": 8000
+            },
+            {
+                "label": "7 Hari (Prem)",
+                "price": 14000
+            },
+            {
+                "label": "1 Bulan (Prem 6U)",
+                "price": 27000
+            },
+            {
+                "label": "1 Bulan Antilimit (Prem 3U)",
+                "price": 50000
+            },
+            {
+                "label": "1 Bulan Private (Prem)",
+                "price": 140000
+            },
+            {
+                "label": "1 Bulan (Basic 3U)",
+                "price": 35000
+            },
+            {
+                "label": "1 Bulan (Basic 2U)",
+                "price": 45000
+            },
+            {
+                "label": "1 Bulan Private (Basic)",
+                "price": 80000
+            }
+        ]
+    },
+    {
+        "id": "hbo-max-8rja",
+        "name": "HBO Max",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "HBO",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Standard 8U)",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan (Standard 5U)",
+                "price": 20000
+            },
+            {
+                "label": "1 Bulan (Ultimate 4U)",
+                "price": 25000
+            },
+            {
+                "label": "1 Bulan Private (Standard)",
+                "price": 80000
+            },
+            {
+                "label": "1 Bulan Private (Ultimate)",
+                "price": 95000
+            }
+        ]
+    },
+    {
+        "id": "viu-private-d25c",
+        "name": "Viu Private",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "V",
+        "iconBg": "from-[#F3E7B5] to-[#B9C9B2]",
+        "desc": "Akun private isi 1 user",
+        "options": [
+            {
+                "label": "1 Bulan (Biasa)",
+                "price": 5000
+            },
+            {
+                "label": "2 Bulan (Biasa)",
+                "price": 8000
+            },
+            {
+                "label": "3 Bulan (Biasa)",
+                "price": 10000
+            },
+            {
+                "label": "6 Bulan (Biasa)",
+                "price": 12000
+            },
+            {
+                "label": "12 Bulan (Biasa)",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan (Antilimit)",
+                "price": 8000
+            },
+            {
+                "label": "2 Bulan (Antilimit)",
+                "price": 12000
+            },
+            {
+                "label": "3 Bulan (Antilimit)",
+                "price": 18000
+            },
+            {
+                "label": "6 Bulan (Antilimit)",
+                "price": 22000
+            },
+            {
+                "label": "12 Bulan (Antilimit)",
+                "price": 30000
+            }
+        ]
+    },
+    {
+        "id": "we-tv-h9ei",
+        "name": "We TV",
+        "category": "Streaming",
+        "badge": "VIP",
+        "warranty": "Garansi Full",
+        "iconText": "W",
+        "iconBg": "from-[#F3E7B5] to-[#B9C9B2]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Hari (Sharing)",
+                "price": 3000
+            },
+            {
+                "label": "7 Hari (Sharing)",
+                "price": 5000
+            },
+            {
+                "label": "1 Bulan (Sharing 6u)",
+                "price": 8000
+            },
+            {
+                "label": "1 Bulan (Antilimit 3u)",
+                "price": 15000
+            },
+            {
+                "label": "3 Bulan (Sharing 6u)",
+                "price": 20000
+            },
+            {
+                "label": "3 Bulan (Antilimit 3u)",
+                "price": 40000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 32000
+            },
+            {
+                "label": "3 Bulan (Private)",
+                "price": 75000
+            }
+        ]
+    },
+    {
+        "id": "vision-sport-x-bein-jdhd",
+        "name": "Vision Sport x Bein",
+        "category": "Streaming",
+        "badge": "Hemat",
+        "warranty": "Garansi Full",
+        "iconText": "V+",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Untuk streaming UCL • LaLiga • FA Cup • Liga Europa Serial Original • MOTOGP • FORMULA-1",
+        "options": [
+            {
+                "label": "1 Bulan (Private)",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "rcti--kpvx",
+        "name": "RCTI+",
+        "category": "Streaming",
+        "badge": "Hemat",
+        "warranty": "Garansi Full",
+        "iconText": "R+",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Premium & Sport, MotoGP, Serial Original RCTI, Indonesian Idol, MasterChef Indonesia, ACL 2026 PERSIB",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 15000
+            }
+        ]
+    },
+    {
+        "id": "movie-box-lmzk",
+        "name": "Movie Box",
+        "category": "Streaming",
+        "badge": "VIP",
+        "warranty": "Garansi Full",
+        "iconText": "M",
+        "iconBg": "from-[#C7DFE5] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 15000
+            }
+        ]
+    },
+    {
+        "id": "drama-box-mf4o",
+        "name": "Drama Box",
+        "category": "Streaming",
+        "badge": "VIP",
+        "warranty": "Garansi Full",
+        "iconText": "D",
+        "iconBg": "from-[#C7DFE5] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 15000
+            }
+        ]
+    },
+    {
+        "id": "viki-pass-plus-nqe1",
+        "name": "Viki Pass Plus",
+        "category": "Streaming",
+        "badge": "VIP",
+        "warranty": "Garansi Full",
+        "iconText": "Viki",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 10000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "crunchyroll-p612",
+        "name": "Crunchyroll",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "C",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 10000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "mango-tv-r2q0",
+        "name": "Mango TV",
+        "category": "Streaming",
+        "badge": "VIP",
+        "warranty": "Garansi Full",
+        "iconText": "🥭",
+        "iconBg": "from-[#F3E7B5] to-[#B9C9B2]",
+        "desc": "PPV (unlock film express)",
+        "options": [
+            {
+                "label": "1 Bulan SPV",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan SPV + PPV",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "vidio-platinum-u7vn",
+        "name": "Vidio Platinum",
+        "category": "Streaming",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "V",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Sharing isi 2 User \nBatas limit akun 1 user. Lebih dari 1 user ada potensi limit screen!",
+        "options": [
+            {
+                "label": "1 Bulan Sharing (Mobile Only)",
+                "price": 18000
+            },
+            {
+                "label": "1 Bulan Sharing (All Device)",
+                "price": 25000
+            },
+            {
+                "label": "1 Bulan Private (Mobile Only)",
+                "price": 30000
+            },
+            {
+                "label": "1 Bulan Private (All Device)",
+                "price": 45000
+            }
+        ]
+    },
+    {
+        "id": "iqiyi-06se",
+        "name": "Iqiyi",
+        "category": "Streaming",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "I",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Sharing pakai plan premium. Sharing 1 akun isi 8 user. Antilimit isi 4 user. Private isi 1 user. Khusus private plan Basic bisa login 4 dev, plan Premium bisa login 8 dev",
+        "options": [
+            {
+                "label": "1 Hari (Sharing)",
+                "price": 2000
+            },
+            {
+                "label": "7 Hari (Sharing)",
+                "price": 5000
+            },
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 8000
+            },
+            {
+                "label": "1 Bulan (Antilimit)",
+                "price": 15000
+            },
+            {
+                "label": "3 Bulan (Sharing)",
+                "price": 14000
+            },
+            {
+                "label": "1 Tahun (Sharing)",
+                "price": 18000
+            },
+            {
+                "label": "1 Bulan Private (Plan Basic)",
+                "price": 30000
+            },
+            {
+                "label": "1 Bulan Private (Plan Premium)",
+                "price": 35000
+            }
+        ]
+    },
+    {
+        "id": "prime-video-2azy",
+        "name": "Prime Video",
+        "category": "Streaming",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "Prime",
+        "iconBg": "from-[#B9C9B2] to-[#C7DFE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Hari (Sharing)",
+                "price": 2000
+            },
+            {
+                "label": "3 Hari (Sharing)",
+                "price": 5000
+            },
+            {
+                "label": "7 Hari (Sharing)",
+                "price": 7000
+            },
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 10000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 25000
+            }
+        ]
+    },
+    {
+        "id": "youku-twjf",
+        "name": "Youku",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "Y",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Hari (Sharing)",
+                "price": 2000
+            },
+            {
+                "label": "7 Hari (Sharing)",
+                "price": 5000
+            },
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 8000
+            },
+            {
+                "label": "3 Bulan (Sharing)",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 30000
+            }
+        ]
+    },
+    {
+        "id": "bstation-vxz3",
+        "name": "Bstation",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "B",
+        "iconBg": "from-[#B9C9B2] to-[#C7DFE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 8000
+            },
+            {
+                "label": "3 Bulan (Sharing)",
+                "price": 12000
+            },
+            {
+                "label": "1 Tahun (Sharing)",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 40000
+            }
+        ]
+    },
+    {
+        "id": "loklok-z578",
+        "name": "Loklok",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "L",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan Sharing (Basic)",
+                "price": 18000
+            },
+            {
+                "label": "1 Bulan Sharing (Standard)",
+                "price": 22000
+            },
+            {
+                "label": "3 Bulan Sharing (Basic)",
+                "price": 48000
+            },
+            {
+                "label": "3 Bulan Sharing (Standard)",
+                "price": 70000
+            },
+            {
+                "label": "1 Bulan Private (Basic)",
+                "price": 50000
+            },
+            {
+                "label": "1 Bulan (Standard)",
+                "price": 75000
+            }
+        ]
+    },
+    {
+        "id": "youtube-1slr",
+        "name": "YouTube",
+        "category": "Musik",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "Y",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Famplan)",
+                "price": 10000
+            },
+            {
+                "label": "2 Bulan (Famplan)",
+                "price": 15000
+            },
+            {
+                "label": "3 Bulan (Famplan)",
+                "price": 20000
+            },
+            {
+                "label": "4 Bulan (Famplan)",
+                "price": 25000
+            },
+            {
+                "label": "1 Bulan (Indplan)",
+                "price": 20000
+            },
+            {
+                "label": "3 Bulan (Indplan Andro Only)",
+                "price": 40000
+            }
+        ]
+    },
+    {
+        "id": "spotify-replace-3atb",
+        "name": "Spotify Replace",
+        "category": "Musik",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "S",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Akun store",
+        "options": [
+            {
+                "label": "1 Bulan (Famplan)",
+                "price": 20000
+            },
+            {
+                "label": "2 Bulan (Famplan)",
+                "price": 30000
+            },
+            {
+                "label": "3 Bulan (Famplan)",
+                "price": 40000
+            }
+        ]
+    },
+    {
+        "id": "spotify-no-replace-8bmb",
+        "name": "Spotify No Replace",
+        "category": "Musik",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "S",
+        "iconBg": "from-[#F3E7B5] to-[#B9C9B2]",
+        "desc": "Pakai akun sendiri. Wajib akun yang sudah pernah premium. Famplan harus belum pernah pakai family plan sebanyak 2x dalam 1 tahun (Belum limit). Akun wajib login pakai email + pass (login google/no.hp cancel process ❌)",
+        "options": [
+            {
+                "label": "1 Bulan (Famplan)",
+                "price": 25000
+            },
+            {
+                "label": "2 Bulan (Famplan)",
+                "price": 50000
+            },
+            {
+                "label": "1 Bulan (Student)",
+                "price": 35000
+            },
+            {
+                "label": "2 Bulan (Student)",
+                "price": 60000
+            },
+            {
+                "label": "1 Bulan (Indplan)",
+                "price": 40000
+            },
+            {
+                "label": "2 Bulan (Indplan)",
+                "price": 80000
+            }
+        ]
+    },
+    {
+        "id": "apple-music-invite-ah6m",
+        "name": "Apple Music Invite",
+        "category": "Musik",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "A",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Sistem invite apple id (Join family). Dilarang left family sebelum durasi habis",
+        "options": [
+            {
+                "label": "1 Bulan",
+                "price": 10000
+            },
+            {
+                "label": "2 Bulan",
+                "price": 20000
+            },
+            {
+                "label": "3 Bulan",
+                "price": 30000
+            }
+        ]
+    },
+    {
+        "id": "capcut-cp59",
+        "name": "Capcut",
+        "category": "Desain & Editing",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "C",
+        "iconBg": "from-[#B9C9B2] to-[#C7DFE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Hari (Sharing)",
+                "price": 5000
+            },
+            {
+                "label": "7 Hari (Sharing)",
+                "price": 10000
+            },
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 25000
+            },
+            {
+                "label": "1 Hari (Private",
+                "price": 10000
+            },
+            {
+                "label": "7 Hari (Private)",
+                "price": 25000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 45000
+            }
+        ]
+    },
+    {
+        "id": "picsart-gold-dy8o",
+        "name": "PicsArt Gold",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "P",
+        "iconBg": "from-[#C7DFE5] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "7 Hari (Private)",
+                "price": 10000
+            }
+        ]
+    },
+    {
+        "id": "vsco-x-fmit",
+        "name": "Vsco X",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "V",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Tahun (Plus) Andro iOS",
+                "price": 12000
+            },
+            {
+                "label": "1 Tahun (Pro) iOS Only",
+                "price": 18000
+            }
+        ]
+    },
+    {
+        "id": "ifake-andro-i3su",
+        "name": "IFake Andro",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "I",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Android Only. Garansi 12b",
+        "options": [
+            {
+                "label": "Lifetime",
+                "price": 15000
+            }
+        ]
+    },
+    {
+        "id": "goodnotes-6-iq83",
+        "name": "Goodnotes 6",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "G",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Garansi 12b",
+        "options": [
+            {
+                "label": "Lifetime",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "remini-web-lbxg",
+        "name": "Remini Web",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "R",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Login via web. Support Andro & iOS. Hanya bisa edit foto",
+        "options": [
+            {
+                "label": "7 Hari (Private)",
+                "price": 10000
+            },
+            {
+                "label": "14 Hari (Private)",
+                "price": 17000
+            }
+        ]
+    },
+    {
+        "id": "alight-motion-n22h",
+        "name": "Alight Motion",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "AM",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan",
+                "price": 10000
+            },
+            {
+                "label": "12 Bulan",
+                "price": 17000
+            }
+        ]
+    },
+    {
+        "id": "meitu-vip--oios",
+        "name": "Meitu VIP+",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "M",
+        "iconBg": "from-[#C7DFE5] to-[#D6CBE5]",
+        "desc": "bisa IOS wajib yang belum pernah pakai meitu di device nya. VIP ga ke detect? no refund",
+        "options": [
+            {
+                "label": "7 Hari",
+                "price": 10000
+            },
+            {
+                "label": "14 Hari",
+                "price": 17000
+            }
+        ]
+    },
+    {
+        "id": "wink-vip--py0y",
+        "name": "Wink VIP+",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "W",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "7 Hari (Private)",
+                "price": 12000
+            },
+            {
+                "label": "14 Hari (Private)",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "polarr-rj38",
+        "name": "Polarr",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "P",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Garansi 6 Bulan. Akun store",
+        "options": [
+            {
+                "label": "1 Tahun",
+                "price": 15000
+            }
+        ]
+    },
+    {
+        "id": "dazzcam-sju6",
+        "name": "Dazzcam",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "D",
+        "iconBg": "from-[#F3E7B5] to-[#B9C9B2]",
+        "desc": "Garansi 12b. Sistem pinjam apple id store. iOS only",
+        "options": [
+            {
+                "label": "Lifetime",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "scribd-u3hs",
+        "name": "Scribd",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "S",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 10000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 14000
+            }
+        ]
+    },
+    {
+        "id": "microsoft-365-w0jd",
+        "name": "Microsoft 365",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "M",
+        "iconBg": "from-[#B9C9B2] to-[#C7DFE5]",
+        "desc": "Akun private sistem join family",
+        "options": [
+            {
+                "label": "1 Bulan",
+                "price": 8000
+            },
+            {
+                "label": "2 Bulan",
+                "price": 15000
+            },
+            {
+                "label": "3 Bulan",
+                "price": 22000
+            }
+        ]
+    },
+    {
+        "id": "quillbot-xy40",
+        "name": "Quillbot",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "Q",
+        "iconBg": "from-[#F3E7B5] to-[#B9C9B2]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 12000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 40000
+            }
+        ]
+    },
+    {
+        "id": "grammarly-zpw8",
+        "name": "Grammarly",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "G",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 12000
+            },
+            {
+                "label": "3 Bulan (Sharing)",
+                "price": 30000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 35000
+            }
+        ]
+    },
+    {
+        "id": "wps-omye",
+        "name": "WPS",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "W",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 10000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "camscanner-pec4",
+        "name": "CamScanner",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "C",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "12 Bulan (Sharing)",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan (Private)",
+                "price": 15000
+            }
+        ]
+    },
+    {
+        "id": "duolingo-super-qyc2",
+        "name": "Duolingo Super",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "D",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Pakai akun sendiri. Sistem via invite ke family",
+        "options": [
+            {
+                "label": "1 Bulan",
+                "price": 10000
+            }
+        ]
+    },
+    {
+        "id": "wattpad-s431",
+        "name": "Wattpad",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "W",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 7000
+            },
+            {
+                "label": "12 Bulan (Sharing)",
+                "price": 20000
+            }
+        ]
+    },
+    {
+        "id": "gpt-xg7o",
+        "name": "GPT",
+        "category": "AI & Produktivitas",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "G",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Plan go versi lebih ekonomis dibawah plan Plus. Perbedaan hanya dibatas limit yang lebih sedikit daripada plan plus",
+        "options": [
+            {
+                "label": "1 Bulan Go (Sharing)",
+                "price": 20000
+            },
+            {
+                "label": "1 Bulan Go (Private)",
+                "price": 80000
+            },
+            {
+                "label": "1 Bulan Plus 8u (Garansi Backfree Only)",
+                "price": 30000
+            },
+            {
+                "label": "1 Bulan Plus 8u (Full Garansi)",
+                "price": 35000
+            },
+            {
+                "label": "1 Bulan Plus 5u (Garansi Backfree Only)",
+                "price": 45000
+            },
+            {
+                "label": "1 Bulan Plus 5u (Full Garansi)",
+                "price": 50000
+            },
+            {
+                "label": "1 Bulan Plus (Private)",
+                "price": 230000
+            }
+        ]
+    },
+    {
+        "id": "gemini-ai-zemo",
+        "name": "Gemini AI",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "G",
+        "iconBg": "from-[#EBC6CD] to-[#D6CBE5]",
+        "desc": "Akun Private. Pakai akun masing-masing. Sistem join family google. Durasi 3 bulan no renew",
+        "options": [
+            {
+                "label": "1 Bulan (Plus)",
+                "price": 20000
+            },
+            {
+                "label": "3 Bulan (Plus)",
+                "price": 40000
+            },
+            {
+                "label": "1 Bulan (Pro)",
+                "price": 35000
+            }
+        ]
+    },
+    {
+        "id": "claude-ai-3ffy",
+        "name": "Claude AI",
+        "category": "AI & Produktivitas",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "C",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "5u (1 akun isi 5 orang). 3u (1 akun isi 3 orang)",
+        "options": [
+            {
+                "label": "3 Hari (5u)",
+                "price": 45000
+            },
+            {
+                "label": "7 Hari (5u)",
+                "price": 70000
+            },
+            {
+                "label": "1 Bulan (5u)",
+                "price": 115000
+            },
+            {
+                "label": "3 Hari (3u)",
+                "price": 55000
+            },
+            {
+                "label": "7 Hari (3u)",
+                "price": 80000
+            },
+            {
+                "label": "1 Bulan (3u)",
+                "price": 160000
+            }
+        ]
+    },
+    {
+        "id": "zoom-pro-7d9j",
+        "name": "Zoom Pro",
+        "category": "AI & Produktivitas",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "Z",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Jam (100p)",
+                "price": 5000
+            },
+            {
+                "label": "1 Hari (100p)",
+                "price": 10000
+            },
+            {
+                "label": "7 Hari (100p)",
+                "price": 15000
+            },
+            {
+                "label": "1 Bulan (100p)",
+                "price": 25000
+            },
+            {
+                "label": "1 Hari (300p)",
+                "price": 35000
+            },
+            {
+                "label": "2 Hari (300p)",
+                "price": 50000
+            },
+            {
+                "label": "3 Hari (300p)",
+                "price": 70000
+            },
+            {
+                "label": "7 Hari (300p)",
+                "price": 100000
+            },
+            {
+                "label": "1 Bulan (300p)",
+                "price": 200000
+            }
+        ]
+    },
+    {
+        "id": "gagaoolala-owfw",
+        "name": "Gagaoolala",
+        "category": "Streaming",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "G",
+        "iconBg": "from-[#F3E7B5] to-[#EBC6CD]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan (Sharing)",
+                "price": 10000
+            }
+        ]
+    },
+    {
+        "id": "get-contact-pi9z",
+        "name": "Get Contact",
+        "category": "AI & Produktivitas",
+        "badge": "Terlaris",
+        "warranty": "Garansi Full",
+        "iconText": "GTC",
+        "iconBg": "from-[#D6CBE5] to-[#B9C9B2]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Bulan",
+                "price": 12000
+            }
+        ]
+    },
+    {
+        "id": "canva-tsou",
+        "name": "Canva",
+        "category": "Desain & Editing",
+        "badge": null,
+        "warranty": "Garansi Full",
+        "iconText": "C",
+        "iconBg": "from-[#C7DFE5] to-[#D6CBE5]",
+        "desc": "Aplikasi premium murah, aman & bergaransi.",
+        "options": [
+            {
+                "label": "1 Hari",
+                "price": 2000
+            },
+            {
+                "label": "3 Hari",
+                "price": 2500
+            },
+            {
+                "label": "7 Hari",
+                "price": 3000
+            },
+            {
+                "label": "1 Bulan",
+                "price": 5000
+            },
+            {
+                "label": "3 Bulan",
+                "price": 8000
+            },
+            {
+                "label": "6 Bulan",
+                "price": 10000
+            },
+            {
+                "label": "12 Bulan",
+                "price": 14000
+            },
+            {
+                "label": "Lifetime edu",
+                "price": 16000
+            },
+            {
+                "label": "+add designer (akses upload font & brand kit sendiri)",
+                "price": 2000
+            }
+        ]
+    }
+];
+    
+
+        // ============================================================
+        // 3. STATE APLIKASI & LOCAL STORAGE
+        // ============================================================
+        const LS_CONFIG_KEY = "sya_store_config_v3_pastel";
+        const LS_PRODUCTS_KEY = "sya_store_products_v3_pastel";
+
+        let STORE_CONFIG = (() => {
+            try {
+                const saved = localStorage.getItem(LS_CONFIG_KEY);
+                return saved ? { ...DEFAULT_STORE_CONFIG, ...JSON.parse(saved) } : { ...DEFAULT_STORE_CONFIG };
+            } catch {
+                return { ...DEFAULT_STORE_CONFIG };
+            }
+        })();
+
+        let PRODUCTS = (() => {
+            try {
+                const saved = localStorage.getItem(LS_PRODUCTS_KEY);
+                return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            } catch {
+                return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            }
+        })();
+
+        function persistData() {
+            localStorage.setItem(LS_CONFIG_KEY, JSON.stringify(STORE_CONFIG));
+            localStorage.setItem(LS_PRODUCTS_KEY, JSON.stringify(PRODUCTS));
+        }
+
+        function getCategories() {
+            return ["Semua", ...new Set(PRODUCTS.map(p => p.category))];
+        }
+
+        let currentCategory = "Semua";
+        let searchQuery = "";
+        let selectedOptions = {}; // Menyimpan index durasi yang sedang dipilih per produk
+        let cart = []; // { cartKey, productId, name, iconText, iconBg, duration, price, qty }
+        let toastTimeout = null;
+        let isAdminLoggedIn = false;
+
+        // Inisialisasi pilihan durasi default (index 0) untuk setiap produk
+        PRODUCTS.forEach(p => {
+            selectedOptions[p.id] = 0;
+        });
+
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        };
+
+        // ============================================================
+        // 4. INISIALISASI DOM
+        // ============================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("storeStatusText").textContent = STORE_CONFIG.status;
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+            addAdminOptionRow("1 Bulan", "");
+            lucide.createIcons();
+
+            const searchDesktop = document.getElementById("searchInputDesktop");
+            const searchMobile = document.getElementById("searchInputMobile");
+
+            const handleSearch = (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                if (e.target === searchDesktop) searchMobile.value = e.target.value;
+                if (e.target === searchMobile) searchDesktop.value = e.target.value;
+                renderProducts();
+            };
+
+            searchDesktop.addEventListener("input", handleSearch);
+            searchMobile.addEventListener("input", handleSearch);
+        });
+
+        // ============================================================
+        // 5. RENDER KATEGORI & PRODUK
+        // ============================================================
+        function renderCategories() {
+            const container = document.getElementById("categoryFilters");
+            const categories = getCategories();
+            if (!categories.includes(currentCategory)) currentCategory = "Semua";
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = cat === currentCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                        class="shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold transition-all cursor-pointer border ${
+                            isActive 
+                            ? 'bg-gradient-to-r from-[#D6CBE5] to-[#EBC6CD] text-[#2E243E] border-transparent shadow-sm shadow-[#D6CBE5]/50' 
+                            : 'bg-white text-slate-600 border-[#C7DFE5] hover:border-[#D6CBE5] hover:bg-[#D6CBE5]/25'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            document.getElementById("sectionTitle").textContent = cat === "Semua" ? "Katalog Aplikasi Premium" : `Kategori ${cat}`;
+            renderCategories();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = "Semua";
+            searchQuery = "";
+            document.getElementById("searchInputDesktop").value = "";
+            document.getElementById("searchInputMobile").value = "";
+            document.getElementById("sectionTitle").textContent = "Katalog Aplikasi Premium";
+            renderCategories();
+            renderProducts();
+        }
+
+        function selectDuration(productId, optionIndex) {
+            selectedOptions[productId] = optionIndex;
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            // Update harga & style tombol durasi langsung tanpa re-render seluruh grid
+            const priceEl = document.getElementById(`price-${productId}`);
+            if (priceEl) {
+                priceEl.textContent = formatRupiah(product.options[optionIndex].price);
+            }
+
+            product.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${productId}-${idx}`);
+                if (!btn) return;
+                if (idx === optionIndex) {
+                    btn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition-all cursor-pointer bg-[#EBC6CD] text-[#4A252D] border-[#DFB0B9] shadow-xs";
+                } else {
+                    btn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:border-[#D6CBE5] hover:bg-[#D6CBE5]/25";
+                }
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            const emptyState = document.getElementById("emptyState");
+            const countLabel = document.getElementById("productCount");
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = currentCategory === "Semua" || p.category === currentCategory;
+                const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} aplikasi`;
+
+            if (filtered.length === 0) {
+                grid.classList.add("hidden");
+                emptyState.classList.remove("hidden");
+                emptyState.classList.add("flex");
+                return;
+            }
+
+            grid.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+            emptyState.classList.remove("flex");
+
+            grid.innerHTML = filtered.map(product => {
+                const rawIdx = selectedOptions[product.id] || 0;
+                const activeIdx = rawIdx < product.options.length ? rawIdx : 0;
+                const activeOption = product.options[activeIdx] || { label: "-", price: 0 };
+
+                return `
+                    <article class="group bg-white rounded-2xl border border-[#D6CBE5]/60 hover:border-[#EBC6CD] shadow-xs hover:shadow-xl hover:shadow-[#D6CBE5]/30 transition-all duration-300 flex flex-col p-5">
+                        <!-- Top Row: Icon & Badges -->
+                        <div class="flex items-start justify-between gap-3 mb-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${product.iconBg} text-[#2E243E] font-black text-lg flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                                ${product.iconText}
+                            </div>
+                            <div class="flex flex-col items-end gap-1.5">
+                                ${product.badge ? `
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-[#F3E7B5] text-[#66561F]">
+                                        ${product.badge}
+                                    </span>
+                                ` : ''}
+                                <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#3C5236] bg-[#B9C9B2]/40 border border-[#B9C9B2] px-2 py-0.5 rounded-full">
+                                    <i data-lucide="shield-check" class="w-3 h-3"></i> ${product.warranty || 'Garansi Full'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Title & Desc -->
+                        <div class="mb-4">
+                            <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">${product.category}</span>
+                            <h4 class="text-base font-extrabold text-slate-900 leading-snug mt-0.5 group-hover:text-[#594775] transition-colors">${product.name}</h4>
+                            <p class="text-xs text-slate-500 leading-relaxed mt-1.5">${product.desc}</p>
+                        </div>
+
+                        <!-- Interactive Duration Selector -->
+                        <div class="mt-auto mb-4">
+                            <div class="text-[11px] font-bold text-slate-600 mb-2">Pilih Durasi:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${product.options.map((opt, idx) => `
+                                    <button
+                                        id="opt-${product.id}-${idx}"
+                                        type="button"
+                                        onclick="selectDuration('${product.id}', ${idx})"
+                                        class="px-2.5 py-1.5 rounded-lg text-[11px] border transition-all cursor-pointer ${
+                                            idx === activeIdx
+                                            ? 'font-bold bg-[#EBC6CD] text-[#4A252D] border-[#DFB0B9] shadow-xs'
+                                            : 'font-semibold bg-slate-50 text-slate-600 border-slate-200 hover:border-[#D6CBE5] hover:bg-[#D6CBE5]/25'
+                                        }"
+                                    >
+                                        ${opt.label}
+                                    </button>
+                                `).join("")}
+                            </div>
+                        </div>
+
+                        <!-- Price & Add to Cart Button -->
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[10px] font-medium text-slate-400">Harga</div>
+                                <div id="price-${product.id}" class="text-lg font-black text-slate-900 leading-none">
+                                    ${formatRupiah(activeOption.price)}
+                                </div>
+                            </div>
+                            <button
+                                onclick="addToCart('${product.id}')"
+                                class="px-3.5 py-2.5 bg-[#725D94] hover:bg-[#594775] active:scale-95 text-white rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+                            >
+                                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                <span>Tambah</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // 6. LOGIKA KERANJANG BELANJA
+        // ============================================================
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const rawIdx = selectedOptions[productId] || 0;
+            const optIdx = rawIdx < product.options.length ? rawIdx : 0;
+            const selectedOpt = product.options[optIdx];
+            const cartKey = `${product.id}__${selectedOpt.label}`;
+
+            const existing = cart.find(item => item.cartKey === cartKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    cartKey,
+                    productId: product.id,
+                    name: product.name,
+                    iconText: product.iconText,
+                    iconBg: product.iconBg,
+                    duration: selectedOpt.label,
+                    price: selectedOpt.price,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} (${selectedOpt.label}) ditambahkan!`);
+        }
+
+        function updateQty(cartKey, delta) {
+            const item = cart.find(i => i.cartKey === cartKey);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.cartKey !== cartKey);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(cartKey) {
+            cart = cart.filter(i => i.cartKey !== cartKey);
+            updateCartUI();
+        }
+
+        function getCartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        function getCartCount() {
+            return cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cartBadge");
+            const countLabel = document.getElementById("cartItemCountLabel");
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+            const subtotalEl = document.getElementById("cartSubtotal");
+            const totalEl = document.getElementById("cartTotal");
+
+            const totalItems = getCartCount();
+            const totalPrice = getCartTotal();
+
+            badge.textContent = totalItems;
+            if (totalItems > 0) {
+                badge.classList.remove("scale-0");
+                badge.classList.add("scale-100");
+            } else {
+                badge.classList.remove("scale-100");
+                badge.classList.add("scale-0");
+            }
+
+            countLabel.textContent = `${totalItems} item dipilih`;
+            subtotalEl.textContent = formatRupiah(totalPrice);
+            totalEl.textContent = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-[#C7DFE5]/35 text-[#594775] flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-base font-bold text-slate-800 mb-1">Keranjang masih kosong</h4>
+                        <p class="text-sm text-slate-500 max-w-xs mb-5">Yuk pilih aplikasi premium dan durasi yang kamu butuhkan!</p>
+                        <button onclick="toggleCartDrawer(false)" class="px-5 py-2.5 bg-[#D6CBE5] hover:bg-[#C3B3D9] text-[#2E243E] text-sm font-bold rounded-xl transition-colors cursor-pointer">
+                            Lihat Katalog
+                        </button>
+                    </div>
+                `;
+            } else {
+                footer.classList.remove("hidden");
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-[#F6F4F9] border border-[#D6CBE5]/60 rounded-2xl p-3.5 flex gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${item.iconBg} text-[#2E243E] font-black text-base flex items-center justify-center shrink-0 shadow-sm">
+                            ${item.iconText}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-2">
+                                <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+                                <button onclick="removeItem('${item.cartKey}')" class="text-slate-400 hover:text-rose-500 transition-colors p-0.5 cursor-pointer" title="Hapus item">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                            <span class="inline-block text-[11px] font-semibold text-[#423458] bg-[#EBC6CD]/50 px-2 py-0.5 rounded-md border border-[#EBC6CD] mt-1">
+                                ${item.duration}
+                            </span>
+                            
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="flex items-center bg-white border border-[#D6CBE5] rounded-lg overflow-hidden">
+                                    <button onclick="updateQty('${item.cartKey}', -1)" class="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-[#F6F4F9] transition-colors cursor-pointer">
+                                        <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <span class="w-8 text-center text-xs font-bold text-slate-900">${item.qty}</span>
+                                    <button onclick="updateQty('${item.cartKey}', 1)" class="w-7 h-7 flex items-center justify-center text-slate-600 hover:bg-[#F6F4F9] transition-colors cursor-pointer">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <span class="text-xs font-extrabold text-slate-900">${formatRupiah(item.price * item.qty)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join("");
+            }
+
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById("cartDrawer");
+            const overlay = document.getElementById("cartOverlay");
+
+            if (open) {
+                overlay.classList.remove("hidden");
+                setTimeout(() => overlay.classList.remove("opacity-0"), 10);
+                drawer.classList.remove("translate-x-full");
+                document.body.classList.add("overflow-hidden");
+            } else {
+                overlay.classList.add("opacity-0");
+                drawer.classList.add("translate-x-full");
+                setTimeout(() => {
+                    overlay.classList.add("hidden");
+                    document.body.classList.remove("overflow-hidden");
+                }, 300);
+            }
+        }
+
+        // ============================================================
+        // 7. CHECKOUT & WHATSAPP BUSINESS DIRECT INTEGRATION
+        // ============================================================
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+            toggleCartDrawer(false);
+            document.getElementById("checkoutItemCount").textContent = `${getCartCount()} item`;
+            document.getElementById("checkoutTotalAmount").textContent = formatRupiah(getCartTotal());
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById("checkoutModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        function generateOrderId() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let code = "";
+            for (let i = 0; i < 4; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            return `SYA-${dd}${mm}-${code}`;
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("customerName").value.trim();
+            const contact = document.getElementById("customerContact").value.trim();
+            const payment = document.getElementById("paymentMethod").value;
+            const notes = document.getElementById("orderNotes").value.trim();
+
+            if (!name || !contact) {
+                showToast("Mohon lengkapi nama dan kontak terlebih dahulu.");
+                return;
+            }
+
+            const orderId = generateOrderId();
+            const total = getCartTotal();
+
+            // Format pesan WhatsApp Business yang rapi
+            let message = `Haii *${STORE_CONFIG.name}*! 👋\n`;
+            message += `Aku mau pesan app prem dengan detail berikut ya:\n\n`;
+            message += `*ID Pesanan* : ${orderId}\n`;
+            message += `*Nama* : ${name}\n`;
+            message += `*WA / Email* : ${contact}\n`;
+            message += `*Pembayaran* : ${payment}\n`;
+            if (notes) {
+                message += `*Catatan* : ${notes}\n`;
+            }
+            message += `\n*Daftar Pesanan:*\n`;
+            cart.forEach((item, idx) => {
+                message += `${idx + 1}. *${item.name}* (${item.duration})\n`;
+                message += `   Qty: ${item.qty} x ${formatRupiah(item.price)} = *${formatRupiah(item.price * item.qty)}*\n`;
+            });
+            message += `\n--------------------------------\n`;
+            message += `*TOTAL PEMBAYARAN: ${formatRupiah(total)}*\n`;
+            message += `--------------------------------\n\n`;
+            message += `Mohon kirimkan instruksi pembayaran untuk *${payment}*. Terima kasih!`;
+
+            const waUrl = `https://wa.me/${STORE_CONFIG.waNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+
+            // Tutup modal & tampilkan toast
+            closeCheckoutModal();
+            showToast("Mengarahkan ke WhatsApp Business...");
+        }
+
+        // ============================================================
+        // 8. ADMIN PANEL LOGIC (PASSWORD PROTECTED)
+        // ============================================================
+        function openAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.classList.add("overflow-hidden");
+
+            if (isAdminLoggedIn) {
+                showAdminDashboard();
+            } else {
+                document.getElementById("adminLoginView").classList.remove("hidden");
+                document.getElementById("adminDashboardView").classList.add("hidden");
+                document.getElementById("adminPasswordInput").value = "";
+                document.getElementById("adminLoginError").classList.add("hidden");
+            }
+            lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("adminModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            document.body.classList.remove("overflow-hidden");
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById("adminPasswordInput").value;
+            if (pass === STORE_CONFIG.adminPassword) {
+                isAdminLoggedIn = true;
+                showAdminDashboard();
+            } else {
+                document.getElementById("adminLoginError").classList.remove("hidden");
+            }
+        }
+
+        function showAdminDashboard() {
+            document.getElementById("adminLoginView").classList.add("hidden");
+            document.getElementById("adminDashboardView").classList.remove("hidden");
+            document.getElementById("adminWaNumber").value = STORE_CONFIG.waNumber;
+            document.getElementById("adminNewPass").value = STORE_CONFIG.adminPassword;
+            renderAdminProductList();
+            updateAdminExportBox();
+            switchAdminTab("list");
+        }
+
+        function switchAdminTab(tab) {
+            ["list", "form", "settings"].forEach(t => {
+                document.getElementById(`adminPanel-${t}`).classList.toggle("hidden", t !== tab);
+                const btn = document.getElementById(`adminTab-${t}`);
+                btn.className = t === tab
+                    ? "px-4 py-2 rounded-xl text-xs font-bold bg-[#D6CBE5] text-[#2E243E] cursor-pointer"
+                    : "px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer";
+            });
+            if (tab === "settings") updateAdminExportBox();
+        }
+
+        function renderAdminProductList() {
+            const container = document.getElementById("adminProductList");
+            container.innerHTML = PRODUCTS.map(p => `
+                <div class="bg-[#F6F4F9] border border-[#D6CBE5]/60 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.iconBg} text-[#2E243E] font-black text-sm flex items-center justify-center shrink-0">${p.iconText}</div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="text-sm font-bold text-slate-900 truncate">${p.name}</h4>
+                                <span class="text-[10px] font-bold text-[#423458] bg-[#D6CBE5]/60 px-2 py-0.5 rounded-full">${p.category}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-0.5 truncate">${p.options.map(o => `${o.label}: ${formatRupiah(o.price)}`).join(" • ")}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-1.5 shrink-0">
+                        <button onclick="editAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#C7DFE5] hover:bg-[#B2D1D9] text-[#223B42] text-xs font-bold cursor-pointer">Edit</button>
+                        <button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-[#EBC6CD] hover:bg-[#DFB0B9] text-[#612F39] text-xs font-bold cursor-pointer">Hapus</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function addAdminOptionRow(label = "", price = "") {
+            const container = document.getElementById("adminOptionsContainer");
+            const row = document.createElement("div");
+            row.className = "flex gap-2 items-center admin-opt-row";
+            row.innerHTML = `
+                <input type="text" placeholder="Durasi (misal: 1 Bulan)" value="${label}" class="opt-label flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-[#D6CBE5]" />
+                <input type="number" placeholder="Harga (Rp)" value="${price}" class="opt-price w-32 sm:w-40 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-[#D6CBE5]" />
+                <button type="button" onclick="this.parentElement.remove()" class="w-8 h-8 rounded-lg bg-[#EBC6CD]/50 hover:bg-[#EBC6CD] text-[#612F39] font-bold text-xs cursor-pointer">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function resetAdminForm() {
+            document.getElementById("adminEditId").value = "";
+            document.getElementById("adminName").value = "";
+            document.getElementById("adminCategory").value = "";
+            document.getElementById("adminIconText").value = "";
+            document.getElementById("adminBadge").value = "";
+            document.getElementById("adminWarranty").value = "Garansi Full";
+            document.getElementById("adminIconBg").value = "from-[#EBC6CD] to-[#D6CBE5]";
+            document.getElementById("adminDesc").value = "";
+            document.getElementById("adminOptionsContainer").innerHTML = "";
+            addAdminOptionRow("1 Bulan", "");
+            switchAdminTab("list");
+        }
+
+        function editAdminProduct(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById("adminEditId").value = p.id;
+            document.getElementById("adminName").value = p.name;
+            document.getElementById("adminCategory").value = p.category;
+            document.getElementById("adminIconText").value = p.iconText;
+            document.getElementById("adminBadge").value = p.badge || "";
+            document.getElementById("adminWarranty").value = p.warranty || "Garansi Full";
+            document.getElementById("adminIconBg").value = p.iconBg || "from-[#EBC6CD] to-[#D6CBE5]";
+            document.getElementById("adminDesc").value = p.desc;
+
+            const container = document.getElementById("adminOptionsContainer");
+            container.innerHTML = "";
+            p.options.forEach(o => addAdminOptionRow(o.label, o.price));
+            switchAdminTab("form");
+        }
+
+        function saveAdminProduct() {
+            const editId = document.getElementById("adminEditId").value;
+            const name = document.getElementById("adminName").value.trim();
+            const category = document.getElementById("adminCategory").value.trim() || "Lainnya";
+            const iconText = document.getElementById("adminIconText").value.trim() || name.charAt(0).toUpperCase() || "A";
+            const badge = document.getElementById("adminBadge").value.trim() || null;
+            const warranty = document.getElementById("adminWarranty").value.trim() || "Garansi Full";
+            const iconBg = document.getElementById("adminIconBg").value;
+            const desc = document.getElementById("adminDesc").value.trim() || "Aplikasi premium murah, aman & bergaransi.";
+
+            const options = [];
+            document.querySelectorAll("#adminOptionsContainer .admin-opt-row").forEach(row => {
+                const label = row.querySelector(".opt-label").value.trim();
+                const price = Number(row.querySelector(".opt-price").value);
+                if (label && price > 0) options.push({ label, price });
+            });
+
+            if (!name || options.length === 0) {
+                showToast("Nama aplikasi dan minimal 1 durasi/harga wajib diisi.");
+                return;
+            }
+
+            if (editId) {
+                const idx = PRODUCTS.findIndex(p => p.id === editId);
+                if (idx > -1) {
+                    PRODUCTS[idx] = { ...PRODUCTS[idx], name, category, badge, warranty, iconText, iconBg, desc, options };
+                }
+                showToast("Produk berhasil diperbarui!");
+            } else {
+                const newId = name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now().toString(36).slice(-4);
+                PRODUCTS.push({ id: newId, name, category, badge, warranty, iconText, iconBg, desc, options });
+                selectedOptions[newId] = 0;
+                showToast("Produk baru berhasil ditambahkan!");
+            }
+
+            persistData();
+            renderCategories();
+            renderProducts();
+            renderAdminProductList();
+            updateAdminExportBox();
+            resetAdminForm();
+        }
+
+        function deleteAdminProduct(id) {
+            if (!confirm("Yakin ingin menghapus aplikasi ini dari katalog?")) return;
+            PRODUCTS = PRODUCTS.filter(p => p.id !== id);
+            persistData();
+            renderCategories();
+            renderProducts();
+            renderAdminProductList();
+            updateAdminExportBox();
+            showToast("Produk berhasil dihapus.");
+        }
+
+        function saveAdminSettings() {
+            const wa = document.getElementById("adminWaNumber").value.trim().replace(/[^0-9]/g, "");
+            const pass = document.getElementById("adminNewPass").value.trim();
+            if (!wa || !pass) {
+                showToast("Nomor WA dan Password tidak boleh kosong.");
+                return;
+            }
+            STORE_CONFIG.waNumber = wa;
+            STORE_CONFIG.adminPassword = pass;
+            persistData();
+            showToast("Pengaturan berhasil disimpan!");
+        }
+
+        function resetToDefaultCatalog() {
+            if (!confirm("Kembalikan katalog ke daftar awal bawaan?")) return;
+            PRODUCTS = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+            persistData();
+            renderCategories();
+            renderProducts();
+            renderAdminProductList();
+            updateAdminExportBox();
+            showToast("Katalog dikembalikan ke bawaan.");
+        }
+
+        function updateAdminExportBox() {
+            document.getElementById("adminExportBox").value = `const DEFAULT_PRODUCTS = ${JSON.stringify(PRODUCTS, null, 4)};`;
+        }
+
+        function copyAdminExport() {
+            const box = document.getElementById("adminExportBox");
+            box.select();
+            navigator.clipboard.writeText(box.value).then(() => {
+                showToast("Kode produk berhasil disalin!");
+            }).catch(() => {
+                document.execCommand("copy");
+                showToast("Kode produk disalin!");
+            });
+        }
+
+        // ============================================================
+        // 9. TOAST NOTIFICATION
+        // ============================================================
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = message;
+            
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
