@@ -2048,17 +2048,7 @@ header h1, header h1 span{
                     <article class="group bg-white rounded-2xl border border-[#D6CBE5]/60 hover:border-[#EBC6CD] shadow-xs hover:shadow-xl hover:shadow-[#D6CBE5]/30 transition-all duration-300 flex flex-col p-5">
                         <!-- Top Row: Icon & Badges -->
                         <div class="flex items-start justify-between gap-3 mb-3.5">
-                            ${product.logo ? `<img src="${product.logo}" class="w-12 h-12 rounded-2xl object-cover bg-white border" />` : `<div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${product.iconBg} flex items-center justify-center text-white font-bold text-lg shrink-0">${product.iconText}</div>`}
-                            <div class="flex flex-col items-end gap-1.5">
-                                ${product.badge ? `
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-[#F3E7B5] text-[#66561F]">
-                                        ${product.badge}
-                                    </span>
-                                ` : ''}
-                                <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#3C5236] bg-[#B9C9B2]/40 border border-[#B9C9B2] px-2 py-0.5 rounded-full">
-                                    <i data-lucide="shield-check" class="w-3 h-3"></i> ${product.warranty || 'Garansi Full'}
-                                </span>
-                            </div>
+                            ${product.logo ? '<img src="' + product.logo + '" class="w-12 h-12 rounded-2xl object-cover bg-white border" />' : '<div class="w-12 h-12 rounded-2xl bg-gradient-to-br ' + product.iconBg + ' flex items-center justify-center text-white font-bold text-lg shrink-0">' + product.iconText + '</div>'}
                         </div>
 
                         <!-- Title & Desc -->
