@@ -122,11 +122,15 @@ document.addEventListener('DOMContentLoaded', updateStoreStatus);
   transform: translateY(-2px) scale(1.05) !important;
 }
 header h1{
+  animation: goyangFont 2s ease-in-out infinite !important;
+}
+header h1 span{
   background: linear-gradient(90deg, #FF6FB5, #FF9EC7, #FFD166, #FF6FB5) !important;
   background-size: 300% 300% !important;
   -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  animation: gradasiJalan 3s ease infinite, goyangFont 2s ease-in-out infinite !important;
+  animation: gradasiJalan 3s ease infinite !important;
 }
     </style>
 </head>
