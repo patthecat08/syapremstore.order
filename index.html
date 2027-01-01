@@ -98,10 +98,19 @@ document.addEventListener('DOMContentLoaded', updateStoreStatus);
             scrollbar-width: none;
         }
         #productGrid > div{
-  border: 4px solid #FF6FB5 !important;
-  box-shadow: 10px 10px 0px #FF9EC7 !important;
+  border: 12px solid #FF6FB5 !important;
+  box-shadow: 30px 30px 0px #FF9EC7 !important;
   border-radius: 20px !important;
-        }
+  transition: all 0.25s ease !important;
+}
+#productGrid > div:hover{
+  transform: translateY(-6px) rotate(-1deg) !important;
+  box-shadow: 42px 48px 0px #FF6FB5 !important;
+}
+#productGrid > div:active{
+  transform: translateY(2px) scale(0.98) !important;
+  box-shadow: 12px 12px 0px #FF9EC7 !important;
+}
     </style>
 </head>
 <body class="bg-[#FFF0F7] text-slate-800 antialiased selection:bg-[#D6CBE5] selection:text-[#2E243E] min-h-screen flex flex-col">
