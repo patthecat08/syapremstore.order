@@ -111,12 +111,15 @@ document.addEventListener('DOMContentLoaded', updateStoreStatus);
   transform: translateY(2px) scale(0.98) !important;
   box-shadow: 12px 12px 0px #FF9EC7 !important;
 }
-#productGrid button{
+#productGrid button, #productGrid [onclick]{
   transition: all 0.15s ease !important;
 }
-#productGrid button:active{
-  transform: scale(0.90) !important;
-  box-shadow: 2px 2px 0px #FF6FB5 !important;
+#productGrid button:active, #productGrid [onclick]:active{
+  transform: scale(0.75) rotate(-2deg) !important;
+  box-shadow: 5px 5x 5px #FF6FB5 !important;
+}
+#productGrid button:hover, #productGrid [onclick]:hover{
+  transform: translateY(-2px) scale(1.05) !important;
 }
     </style>
 </head>
