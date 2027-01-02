@@ -2518,7 +2518,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (editId) {
                 const idx = PRODUCTS.findIndex(p => p.id === editId);
                 if (idx > -1) {
-                    PRODUCTS[idx] = { ...PRODUCTS[idx], name, category, badge, warranty, iconText, iconBg, desc, options };
+                    PRODUCTS[idx] = { ...PRODUCTS[idx], name, category, badge, warranty, iconText, iconBg, ... desc, options, logo: tempLogo };
                 }
                 showToast("Produk berhasil diperbarui!");
             } else {
