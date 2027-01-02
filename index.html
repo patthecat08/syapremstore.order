@@ -2460,6 +2460,9 @@ header h1, header h1 span{
             document.getElementById("adminCategory").value = p.category;
             document.getElementById("adminIconText").value = p.iconText;
             document.getElementById("adminBadge").value = p.badge || "";
+            tempLogo = p.logo || "";
+            const prevLogo = document.getElementById("adminLogoPreview");
+            if (tempLogo) { prevLogo.src = tempLogo; prevLogo.classList.remove("hidden"); }
             document.getElementById("adminWarranty").value = p.warranty || "Garansi Full";
             document.getElementById("adminIconBg").value = p.iconBg || "from-[#EBC6CD] to-[#D6CBE5]";
             document.getElementById("adminDesc").value = p.desc;
