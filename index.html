@@ -2531,6 +2531,8 @@ document.addEventListener("DOMContentLoaded", () => {
             updateAdminExportBox();
             resetAdminForm();
         }
+        PRODUCTS[idx] = { ...PRODUCTS[idx], name, category, badge, warranty, iconText, iconBg, desc, options, logo: tempLogo };
+PRODUCTS.push({ id: newId, name, category, badge, warranty, iconText, iconBg, desc, options, logo: tempLogo });
 
         function deleteAdminProduct(id) {
             if (!confirm("Yakin ingin menghapus aplikasi ini dari katalog?")) return;
