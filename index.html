@@ -2409,7 +2409,7 @@ header h1, header h1 span{
             container.innerHTML = PRODUCTS.map(p => `
                 <div class="bg-[#F6F4F9] border border-[#D6CBE5]/60 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.iconBg} text-[#2E243E] font-black text-sm flex items-center justify-center shrink-0">${p.iconText}</div>
+                        ${p.logo ? `<img src="${p.logo}" class="w-10 h-10 rounded-xl object-cover bg-white border shrink-0">` : `<div class="w-10 h-10 rounded-xl bg-gradient-to-br ${p.iconBg} flex items-center justify-center font-black text-sm shrink-0">${p.iconText}</div>`}
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <h4 class="text-sm font-bold text-slate-900 truncate">${p.name}</h4>
