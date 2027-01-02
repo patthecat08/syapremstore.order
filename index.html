@@ -2469,7 +2469,26 @@ header h1, header h1 span{
             p.options.forEach(o => addAdminOptionRow(o.label, o.price));
             switchAdminTab("form");
         }
-
+let tempLogo = "";
+function clearAdminLogo() {
+  tempLogo = "";
+  document.getElementById("adminLogoInput").value = "";
+  document.getElementById("adminLogoPreview").classList.add("hidden");
+}
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("adminLogoInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 400000) { showToast("Gambar kegedean, pake dibawah 400KB ya."); return; }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      tempLogo = ev.target.result;
+      const prev = document.getElementById("adminLogoPreview");
+      prev.src = tempLogo; prev.classList.remove("hidden");
+    };
+    reader.readAsDataURL(file);
+  });
+});
         function saveAdminProduct() {
             const editId = document.getElementById("adminEditId").value;
             const name = document.getElementById("adminName").value.trim();
